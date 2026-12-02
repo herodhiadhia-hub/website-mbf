@@ -2,13 +2,13 @@
 (function () {
   var NAVBAR =
     '<div class="site-shell"><header class="topbar"><nav class="mbi-navbar">' +
-      '<a href="../cth/home.html" class="nav-logo-btn" aria-label="MBF, ke beranda">' +
+      '<a href="../home.html" class="nav-logo-btn" aria-label="MBF, ke beranda">' +
         '<img src="../cth/assets/logo-mbf18.png" alt="Logo MBI Big Fair" style="height:36px;width:36px;border-radius:50%;object-fit:cover;">' +
         '<span class="nav-brand-text">Mbi Big Fair</span>' +
       '</a>' +
       '<div class="nav-pill-container" id="navPill">' +
         '<div class="nav-indicator" id="navIndicator"></div>' +
-        '<a href="../cth/home.html" class="nav-item">Home</a>' +
+        '<a href="../home.html" class="nav-item">Home</a>' +
         '<a href="../kn/index.html" class="nav-item active">Lomba</a>' +
         '<a href="../cth/per indeex.html" class="nav-item">Sub Event</a>' +
         '<a href="../GC/home.html" class="nav-item">Galcer</a>' +
