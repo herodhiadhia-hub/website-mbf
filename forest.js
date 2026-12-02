@@ -1,6 +1,7 @@
 const introContainer = document.getElementById('forest-intro');
 const redirectUrl = document.body.dataset.introRedirect;
-const introShouldRun = sessionStorage.getItem("introSudahDiputar") !== "true";
+const introShouldRun = true;
+
 
 if (introShouldRun) {
   sessionStorage.setItem("introSudahDiputar", "true");
