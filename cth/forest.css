@@ -1,0 +1,194 @@
+
+
+/* =========================================
+   ANIMASI INTRO HUTAN MAGIS
+   ========================================= */
+#forest-intro {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  overflow: hidden;
+  background-color: #081C15;
+  transition: opacity 1.1s ease-out;
+}
+
+.boot-shield {
+  position: absolute;
+  inset: 0;
+  background-color: #081C15;
+  z-index: 15;
+  transition: opacity 0.25s ease-out;
+  pointer-events: none;
+}
+
+.boot-shield.hidden {
+  opacity: 0;
+}
+
+/* Titik fokus dikunci tepat di titik merah (50.5% 43%) */
+.camera-rig {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-origin: 50.5% 43%;
+  will-change: transform;
+  backface-visibility: hidden;
+  transition: transform 4.6s cubic-bezier(0.55, 0.05, 0.35, 1);
+}
+
+.camera-rig.move-forward {
+  transform: scale3d(16, 16, 1);
+}
+
+/* Gua diturunkan agar menyambung dengan tepi sungai */
+.layer-bg {
+  position: absolute;
+  top: -42%;
+  left: 0;
+  width: 100%;
+  height: 142%;
+  object-fit: cover;
+  transform: translateY(35%);
+  z-index: 1;
+}
+
+/* Sungai menyambung langsung dengan bagian bawah gua */
+.layer-river {
+  position: absolute;
+  bottom: -2%;
+  left: -9%;
+  width: 118%;
+  height: 55%;
+  object-fit: cover;
+  z-index: 2;
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, black 22%, black 88%, transparent 100%);
+  mask-image: linear-gradient(to bottom, transparent 0%, black 22%, black 88%, transparent 100%);
+}
+
+/* Tirai Pohon */
+/* Tirai Pohon */
+.curtain-tree {
+  position: absolute;
+  top: -8%;
+  height: 116%;
+  width: auto;
+  min-width: 58%;
+  object-fit: cover;
+  pointer-events: none;
+  will-change: transform;
+}
+
+.curtain-left-back,
+.curtain-right-back {
+  z-index: 4;
+  filter: brightness(0.85);
+  transition: transform 3.4s cubic-bezier(0.45, 0, 0.2, 1);
+}
+
+.curtain-left-back { left: -4%; transform: translateX(0); }
+.curtain-right-back { right: -4%; transform: scaleX(-1) translateX(0); }
+
+/* Diubah menjadi -115% agar keluar penuh dari layar */
+.curtain-left-back.open { transform: translateX(-115%); }
+.curtain-right-back.open { transform: scaleX(-1) translateX(-115%); }
+
+.curtain-left,
+.curtain-right {
+  z-index: 5;
+  filter: brightness(0.65);
+  transition: transform 2.8s cubic-bezier(0.45, 0, 0.2, 1);
+}
+
+.curtain-left { left: -10%; transform: translateX(0); }
+.curtain-right { right: -10%; transform: scaleX(-1) translateX(0); }
+
+/* Diubah menjadi -120% agar keluar penuh dari layar */
+.curtain-left.open { transform: translateX(-120%); }
+.curtain-right.open { transform: scaleX(-1) translateX(-120%); }
+
+
+/* Kunang-kunang */
+#firefly-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+}
+
+.guide-firefly {
+  position: absolute;
+  width: 16px;
+  height: 16px;
+  background: radial-gradient(circle, #FFF3B0 35%, #F4D06F 75%, transparent 100%);
+  border-radius: 50%;
+  box-shadow: 0 0 18px 8px #F4D06F, 0 0 40px 15px rgba(244, 208, 111, 0.75);
+  top: 88%;
+  left: 45%;
+  animation: fireflyRiverToCave 5.8s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+.ambient-firefly {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  background: #FFF3B0;
+  border-radius: 50%;
+  box-shadow: 0 0 10px 2px #F4D06F;
+  animation: floatAmbient 3.5s infinite ease-in-out;
+}
+
+/* Kunang-kunang diarahkan masuk tepat ke titik merah (50.5% 43%) */
+@keyframes fireflyRiverToCave {
+  0%   { top: 88%; left: 45%; transform: scale(1.2); }
+  28%  { top: 76%; left: 53%; transform: scale(1.1); }
+  58%  { top: 58%; left: 48%; transform: scale(0.85); }
+  86%  { top: 45%; left: 50.5%; transform: scale(0.55); opacity: 1; }
+  100% { top: 43%; left: 50.5%; transform: scale(0.1); opacity: 0; }
+}
+
+@keyframes floatAmbient {
+  0%, 100% { transform: translateY(0) translateX(0); opacity: 0.3; }
+  50% { transform: translateY(-20px) translateX(12px); opacity: 0.95; }
+}
+
+.cave-light-flash {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 50.5% 43%, #FFF3B0 0%, #F4D06F 55%, #F4D06F 100%);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 7;
+  transition: opacity 0.9s ease-in;
+}
+
+.cave-light-flash.bright {
+  opacity: 1;
+}
+
+.vignette-overlay {
+  position: absolute;
+  inset: 0;
+  box-shadow: inset 0 0 120px 45px #081C15;
+  pointer-events: none;
+  z-index: 6;
+}
+
+.skip-btn {
+  position: absolute;
+  bottom: 20px;
+  right: 20px;
+  z-index: 20;
+  background: rgba(8, 28, 21, 0.65);
+  border: 1px solid rgba(244, 208, 111, 0.5);
+  color: #FFF3B0;
+  padding: 6px 16px;
+  border-radius: 20px;
+  font-size: 0.8rem;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.skip-btn:hover {
+  background: #F4D06F;
+  color: #081C15;
+}

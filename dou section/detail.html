@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Detail Sub Event</title>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Plus+Jakarta+Sans:wght@400;700&display=swap" rel="stylesheet">
+
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      color: #245827;
+      font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+      line-height: 1.7;
+      overflow-x: hidden;      /* supaya halaman tidak bisa digeser ke samping */
+    }
+
+    .wrap { max-width: 820px; margin: 0 auto; padding: 0 1.25rem; }
+
+    /* ==========================================================
+       SECTION 1: ATAS (tombol kembali, foto, judul, tanggal, galeri)
+       GANTI BACKGROUND SECTION INI DI SINI
+       ========================================================== */
+    .atas {
+      position: relative;
+      padding: 2rem 0 1rem;
+      background: url('img/wallhaven-yqkl97_1920x1080.png') center / cover no-repeat;
+      /* contoh warna polos:  background: #0b1f3a;
+         contoh video: lihat catatan di bawah */
+    }
+
+    /* ==========================================================
+       SECTION 2: ISI (info, tentang kegiatan, susunan acara, dst.)
+       GANTI BACKGROUND SECTION INI DI SINI
+       ========================================================== */
+    .bawah {
+      position: relative;
+      padding: 2rem 0 4rem;
+      background: url('img/wallhaven-j31z6w_1920x1080.png') center / cover no-repeat;
+    }
+
+    /* ===== isi ===== */
+    .back {
+      display: inline-block;
+      margin-bottom: 1.5rem;
+      color: #245827;
+      font-weight: 700;
+      text-decoration: none;
+      border-bottom: 2px solid rgba(255, 255, 255, .4);
+    }
+    .back:hover { border-bottom-color: #c50707; }
+
+    .foto {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border-radius: 16px;
+      background: var(--foto) center / cover no-repeat, #828282f9;
+    }
+
+    h1 {
+      margin: 1.5rem 0 .5rem;
+      font-family: "Anton", Impact, sans-serif;
+      font-weight: 400;
+      font-size: clamp(2.2rem, 7vw, 4rem);
+      line-height: 1.05;
+      text-transform: uppercase;
+    }
+    .tanggal { margin: 0 0 1.5rem; font-weight: 700; color: #322780; }
+
+    .info {
+      display: grid;
+      gap: 1rem;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      margin: 0 0 2rem;
+      padding: 1.25rem;
+      background: rgba(9, 9, 9, 0);
+      border-radius: 12px;
+    }
+    .info dt { font-size: .85rem; color: #515151; margin: 0; }
+    .info dd { margin: 0; font-weight: 700; }
+
+    h2 { margin: 2rem 0 .75rem; font-size: 1.3rem; }
+    p { margin: 0 0 1rem; max-width: 65ch; }
+    ul { margin: 0 0 1rem; padding-left: 1.25rem; }
+    li { margin-bottom: .4rem; }
+
+    .daftar {
+      display: inline-block;
+      margin-top: 1.5rem;
+      padding: .85rem 1.6rem;
+      background: #656565;
+      color: #fafafa;
+      font-weight: 700;
+      text-decoration: none;
+      border-radius: 8px;
+    }
+    .daftar:hover { background: #fff; color: #245827; }
+    .daftar:focus-visible, .back:focus-visible { outline: 3px solid #fff; outline-offset: 4px; }
+
+    /* ===== Foto berjalan ===== */
+    .galeri {
+      margin: 3rem 0;
+      overflow: hidden;
+      /* keluar dari lebar .wrap supaya selebar layar */
+      width: 100vw;
+      margin-left: calc(50% - 50vw);
+      /* pinggir kiri-kanan memudar halus */
+      -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+      mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+    }
+    .galeri__track {
+      display: flex;
+      width: max-content;
+      animation: galeri-jalan 35s linear infinite;
+    }
+    .galeri:hover .galeri__track { animation-play-state: paused; }
+
+    .galeri__item {
+      flex: none;
+      width: 300px;
+      aspect-ratio: 4 / 3;
+      margin-right: 1rem;
+      border-radius: 14px;
+      background: var(--foto) center / cover no-repeat, #858585;
+    }
+
+    @keyframes galeri-jalan {
+      to { transform: translateX(-50%); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .galeri__track { animation: none; }
+      .galeri { overflow-x: auto; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ===== SECTION 1: ATAS ===== -->
+  <section class="atas" id="atas">
+    <div class="wrap" id="isi-atas"></div>
+  </section>
+
+  <!-- ===== SECTION 2: ISI ===== -->
+  <section class="bawah" id="bawah">
+    <div class="wrap" id="isi-bawah"></div>
+  </section>
+
+  <script>
+    // ===== ISI HALAMAN DETAIL: ubah teks di sini =====
+    var DATA = {
+      "1": {
+        judul: "INDONESIA LADEERSHIP COMPETION",
+        tanggal: "Senin, 12 Januari 2027",
+        jam: "08.00 WIB sampai selesai",
+        tempat: "Aula Madrasah",
+        peserta: "Santri kelas VII–IX",
+        foto: "img/tolo.jpg",
+        galeri: ["img/tinju.jpg", "img/sholat.jpg", "img/tidak teerpancing.jpg", "img/trus terang.jpg", "img/RT.jpg"],
+        deskripsi: [
+          "Tulis penjelasan lengkap kegiatan di sini: tujuan, bentuk acara, dan apa yang akan dilakukan peserta.",
+          "Paragraf kedua, misalnya tentang manfaat atau hubungan dengan acara utama."
+        ],
+        rundown: ["08.00 Registrasi", "08.30 Pembukaan", "09.00 Kegiatan inti", "11.30 Penutupan"],
+        syarat: ["Membawa kartu pelajar", "Memakai seragam madrasah"],
+        daftar: "#daftar"
+      },
+      "2": {
+        judul: "Nama Sub Event 2",
+        tanggal: "Senin, 19 Januari 2027",
+        jam: "07.30 WIB sampai selesai",
+        tempat: "Lapangan Madrasah",
+        peserta: "Santri dan wali santri",
+        foto: "img/foto-2.jpg",
+        galeri: ["img/g1-1.jpg", "img/g1-2.jpg", "img/g1-3.jpg", "img/g1-4.jpg", "img/g1-5.jpg"],
+        deskripsi: ["Tulis penjelasan lengkap kegiatan di sini."],
+        rundown: ["07.30 Registrasi", "08.00 Pembukaan", "08.30 Kegiatan inti", "11.00 Penutupan"],
+        syarat: ["Membawa perlengkapan pribadi"],
+        daftar: "#daftar"
+      },
+      "3": {
+        judul: "BEDAH BUKU",
+        tanggal: "Senin, 26 Januari 2027",
+        jam: "09.00 WIB sampai selesai",
+        tempat: "Lapangan MSC dan Area Madrasah",
+        peserta: "Umum",
+        foto: "img/benarkah.jpg",
+        galeri: ["img/atur.jpg", "img/apapula.jpg", "img/akal dipakek.jpg", "img/aku gak mw.jpg", "img/apakah paham.jpg"],
+        deskripsi: ["Inilah salah satu bagian dari ktiga sub evnt paka runtutan MBI BIG FAIR yang mana kita akan membahas tuntas suatu buku "],
+        rundown: ["09.00 Pembukaan", "09.30 Kegiatan inti", "12.00 Penutupan"],
+        syarat: ["Terbuka untuk umum"],
+        daftar: "#daftar"
+      }
+    };
+
+    // ===== Bagian di bawah ini tidak perlu diubah =====
+    var id = new URLSearchParams(location.search).get("id");
+    var d = DATA[id];
+    var atas = document.getElementById("isi-atas");
+    var bawah = document.getElementById("isi-bawah");
+
+    function el(tag, text, cls) {
+      var e = document.createElement(tag);
+      if (text) e.textContent = text;
+      if (cls) e.className = cls;
+      return e;
+    }
+    function daftarList(items) {
+      var ul = el("ul");
+      items.forEach(function (t) { ul.appendChild(el("li", t)); });
+      return ul;
+    }
+
+    /* ----- SECTION 1: ATAS ----- */
+    var back = el("a", "← Kembali", "back");
+    back.href = "event%20index.html#prekenlana";   // sesuaikan dengan nama file halaman utamamu
+    atas.appendChild(back);
+
+    if (!d) {
+      atas.appendChild(el("h1", "Kegiatan tidak ditemukan"));
+      atas.appendChild(el("p", "Silakan kembali dan pilih salah satu kartu sub event."));
+      document.getElementById("bawah").hidden = true;
+    } else {
+      document.title = d.judul;
+
+      var foto = el("div", "", "foto");
+      foto.style.setProperty("--foto", "url('" + d.foto + "')");
+      foto.setAttribute("role", "img");
+      foto.setAttribute("aria-label", "Foto " + d.judul);
+      atas.appendChild(foto);
+
+      atas.appendChild(el("h1", d.judul));
+      atas.appendChild(el("p", d.tanggal, "tanggal"));
+
+      // Foto berjalan
+      var galeri = el("div", "", "galeri");
+      galeri.setAttribute("role", "region");
+      galeri.setAttribute("aria-label", "Galeri foto " + d.judul);
+
+      var track = el("div", "", "galeri__track");
+      var fotos = (d.galeri && d.galeri.length) ? d.galeri : [null, null, null, null, null, null];
+
+      // daftar foto ditulis dua kali supaya putarannya tidak putus
+      [0, 1].forEach(function (putaran) {
+        fotos.forEach(function (src) {
+          var item = el("div", "", "galeri__item");
+          if (src) item.style.setProperty("--foto", "url('" + src + "')");
+          if (putaran === 1) item.setAttribute("aria-hidden", "true");
+          track.appendChild(item);
+        });
+      });
+
+      galeri.appendChild(track);
+      atas.appendChild(galeri);
+
+      /* ----- SECTION 2: ISI ----- */
+      var info = el("dl", "", "info");
+      [["Jam", d.jam], ["Tempat", d.tempat], ["Peserta", d.peserta]].forEach(function (p) {
+        var box = el("div");
+        box.appendChild(el("dt", p[0]));
+        box.appendChild(el("dd", p[1]));
+        info.appendChild(box);
+      });
+      bawah.appendChild(info);
+
+      bawah.appendChild(el("h2", "Tentang kegiatan"));
+      d.deskripsi.forEach(function (t) { bawah.appendChild(el("p", t)); });
+
+      bawah.appendChild(el("h2", "Susunan acara"));
+      bawah.appendChild(daftarList(d.rundown));
+
+      bawah.appendChild(el("h2", "Yang perlu disiapkan"));
+      bawah.appendChild(daftarList(d.syarat));
+
+      var tombol = el("a", "Daftar kegiatan ini", "daftar");
+      tombol.href = d.daftar;
+      bawah.appendChild(tombol);
+    }
+  </script>
+</body>
+</html>

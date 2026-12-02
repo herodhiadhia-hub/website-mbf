@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Event</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Plus+Jakarta+Sans:wght@700&display=swap" rel="stylesheet">
+
+  <style>
+    /* Judul */
+    .pk__head { text-align: center; margin-bottom: calc(168px / 2 + 2.5rem); }
+
+    .pk__title {
+      margin: 0 auto;
+      max-width: 14ch;
+      font-family: "Anton", Impact, sans-serif;
+      font-weight: 400;
+      font-size: clamp(3.5rem, 11vw, 8rem);
+      line-height: 1;
+      text-transform: uppercase;
+      text-align: center;
+    }
+
+    .pk__sub {
+      margin: .9rem 0 0;
+      font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+      font-weight: 700;
+      font-size: 1.15rem;
+      color: #000000;
+    }
+
+    /* Grid kartu */
+    .pk__grid {
+      --pk-photo: 168px;
+
+      max-width: 1180px;
+      margin: 0 auto;
+      padding-top: calc(var(--pk-photo) / 2);
+      display: grid;
+      gap: calc(var(--pk-photo) / 2 + 2rem) 2rem;
+      grid-template-columns: 1fr;
+      align-items: stretch;
+      font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+    }
+    .pk__grid *, .pk__grid *::before, .pk__grid *::after { box-sizing: border-box; }
+
+    @media (min-width: 900px) {
+      .pk__grid { grid-template-columns: repeat(3, 1fr); gap: 2rem; }
+    }
+
+    /* Kartu */
+    .pk__card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      min-height: 460px;
+      padding: 3.25rem 2.25rem;
+      background: #fff;
+      color: #1b1b1b;
+      border: 1px solid #cfcfcf;
+      border-radius: 16px;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, .35);
+
+      /* efek miring saat kursor di atas kartu */
+      --rx: 0deg;
+      --ry: 0deg;
+      --lift: 0px;
+      transform: perspective(900px) translateY(var(--lift)) rotateX(var(--rx)) rotateY(var(--ry));
+      transition: transform .5s cubic-bezier(.2, .8, .2, 1), box-shadow .5s ease;
+      will-change: transform;
+    }
+    .pk__card.is-tilting {
+      --lift: -14px;
+      transition: transform .12s ease-out, box-shadow .3s ease;
+      box-shadow: 0 24px 40px rgba(0, 0, 0, .45);
+    }
+    .pk__card:focus-visible { outline: 3px solid #1b1b1b; outline-offset: 4px; }
+
+    /* Foto bulat */
+    .pk__photo {
+      flex: none;
+      width: var(--pk-photo);
+      height: var(--pk-photo);
+      margin-bottom: 1.25rem;
+      border-radius: 50%;
+      background: var(--foto) center / cover no-repeat, #e4e4e4;
+    }
+
+    .pk__date {
+      margin: 0 0 .5rem;
+      font-family: "Anton", Impact, sans-serif;
+      font-size: 1.5rem;
+      letter-spacing: .02em;
+    }
+    .pk__name { margin: 0 0 .6rem; font-size: 1.3rem; line-height: 1.25; font-weight: 700; color: #111; }
+    .pk__desc { margin: 0; font-size: 1rem; line-height: 1.7; font-weight: 400; color: #333; flex: 1; }
+
+    .pk__foot {
+      width: 100%;
+      margin-top: 1.5rem;
+      padding-top: 1rem;
+      border-top: 1px solid rgba(0, 0, 0, .15);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: .2rem;
+    }
+    .pk__place { font-weight: 700; color: #111; }
+    .pk__time { font-size: .92rem; color: #555; }
+
+    .pk__link {
+      margin: 1rem 0 1.25rem;
+      color: #111;
+      font-weight: 700;
+      text-decoration: none;
+      border-bottom: 2px solid transparent;
+    }
+    .pk__link:hover { border-bottom-color: #111; }
+    .pk__link:focus-visible { outline: 3px solid #1b1b1b; outline-offset: 4px; }
+  </style>
+</head>
+
+<body>
+
+  <header class="pk__head">
+    <h2 class="pk__title" id="pk-judul">OUR SUB EVENT OF BIGGEST EVENT</h2>
+    <p class="pk__sub">iki lo sub event</p>
+  </header>
+
+  <div class="pk__grid">
+
+    <article class="pk__card" data-href="detail.html?id=1">
+      <div class="pk__photo" style="--foto: url('foto-1.jpg')" role="img" aria-label="Foto Sub Event 1"></div>
+      <div class="pk__date">12 <small>Jan 2027</small></div>
+      <h3 class="pk__name">ILC</h3>
+      <p class="pk__desc">Indonesia Leadership Competition.</p>
+      <div class="pk__foot">
+        <span class="pk__place">Area Madrasah</span>
+        <span class="pk__time">08.00 WIB - Sampai Selesai · Siswa/Siswi SMP-SMA Sederajat</span>
+      </div>
+      <a class="pk__link" href="#daftar">Daftar kegiatan ini</a>
+    </article>
+
+    <article class="pk__card" data-href="detail.html?id=2">
+      <div class="pk__photo" style="--foto: url('foto-2.jpg')" role="img" aria-label="Foto Sub Event 2"></div>
+      <div class="pk__date">19 <small>Jan 2027</small></div>
+      <h3 class="pk__name">IPNAS</h3>
+      <p class="pk__desc">INSPIRASI NASIONAL</p>
+      <div class="pk__foot">
+        <span class="pk__place">MASJID RAYA KHAC</span>
+        <span class="pk__time">GS Datang - Selsai · Santri dan santriwati</span>
+      </div>
+      <a class="pk__link" href="#daftar">Daftar kegiatan ini</a>
+    </article>
+
+    <article class="pk__card" data-href="detail.html?id=3">
+      <div class="pk__photo" style="--foto: url('foto-3.jpg')" role="img" aria-label="Foto Sub Event 3"></div>
+      <div class="pk__date">26 <small>Jan 2027</small></div>
+      <h3 class="pk__name">BEDBUK</h3>
+      <p class="pk__desc">Bedah Buku beresama penulis</p>
+      <div class="pk__foot">
+        <span class="pk__place">lapangan MSC &amp; Area Madrasah</span>
+        <span class="pk__time">09.00 WIB - selasai · Umum</span>
+      </div>
+      <a class="pk__link" href="#daftar">Daftar kegiatan ini</a>
+    </article>
+
+  </div>
+
+  <script>
+    // Efek miring saat kursor di atas kartu
+    (function () {
+      var canHover = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+      var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (!canHover || reduce) return;
+
+      var MAX = 10; // sudut miring maksimal (derajat)
+
+      document.querySelectorAll('.pk__card').forEach(function (card) {
+        card.addEventListener('pointermove', function (e) {
+          var r = card.getBoundingClientRect();
+          var x = (e.clientX - r.left) / r.width - 0.5;
+          var y = (e.clientY - r.top) / r.height - 0.5;
+
+          card.style.setProperty('--ry', (x * MAX * 2) + 'deg');
+          card.style.setProperty('--rx', (-y * MAX * 2) + 'deg');
+          card.classList.add('is-tilting');
+        });
+
+        card.addEventListener('pointerleave', function () {
+          card.classList.remove('is-tilting');
+          card.style.setProperty('--rx', '0deg');
+          card.style.setProperty('--ry', '0deg');
+        });
+      });
+    })();
+
+    // Kartu bisa diklik untuk membuka halaman detail
+    document.querySelectorAll('.pk__card[data-href]').forEach(function (card) {
+      card.setAttribute('role', 'link');
+      card.setAttribute('tabindex', '0');
+      card.style.cursor = 'pointer';
+
+      function buka() {
+        window.location.href = card.dataset.href;
+      }
+
+      card.addEventListener('click', function (e) {
+        if (e.target.closest('a')) return;
+        buka();
+      });
+
+      card.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter' && !e.target.closest('a')) buka();
+      });
+    });
+  </script>
+
+</body>
+</html>
