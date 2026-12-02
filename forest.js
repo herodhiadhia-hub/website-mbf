@@ -1,12 +1,5 @@
 const introContainer = document.getElementById('forest-intro');
 const redirectUrl = document.body.dataset.introRedirect;
-const introShouldRun = sessionStorage.getItem("introSudahDiputar") !== "true";
-
-
-if (!introShouldRun) {
-  if (introContainer) introContainer.style.display = "none";
-  if (redirectUrl) window.location.replace(redirectUrl);
-}
 
 const bootShield = document.getElementById('bootShield');
 const cameraRig = document.getElementById('cameraRig');
@@ -33,7 +26,6 @@ async function runAutoIntro() {
   const images = Array.from(document.querySelectorAll('#forest-intro img'));
   await Promise.all(images.map(img => img.decode().catch(() => {})));
 
-  sessionStorage.setItem("introSudahDiputar", "true");
   createAmbientFireflies();
   bootShield.classList.add('hidden');
 
@@ -70,5 +62,5 @@ function finishIntro() {
 
 if (skipBtn) skipBtn.addEventListener('click', finishIntro);
 window.addEventListener('load', () => {
-  if (introShouldRun && introContainer) runAutoIntro();
+  if (introContainer) runAutoIntro();
 });
