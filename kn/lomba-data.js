@@ -17,7 +17,7 @@ var LOMBA_DEFAULT = {
   syarat:    [],                       // tiap butir tampil sebagai satu poin daun di Panduan Peserta
   galeri:    [],                       // isi nama foto, mis. ["assets/images/barikna-1.jpg", ...]; kosong = section galeri disembunyikan
   daftar:    "../el link/link.html",
-  guidebook: "",                       // isi link PDF; kosong = tombol menuju panduan peserta
+  guidebook: "https://drive.google.com/drive/folders/1l7srgn9rucjq3LMl9k-xV5PKiWu5Phkj?usp=sharing",
 
   // ★ TIMELINE: lima tahap pendaftaran sampai pelaksanaan ★
   // Format tanggal mulai/selesai: "TAHUN-BULAN-TANGGAL". Status dihitung otomatis oleh node.js.
@@ -146,7 +146,7 @@ var LOMBA = [
     logo: "asset/ballighna.png",
     ringkas: "Lomba pidato Bahasa Indonesia.",
     deskripsi: [
-      "BALLIGHNA adalah salah satu perlombaan di MBI BIG FAIR ke-18 berupa pidato Bahasa Indonesia."
+      "BALLIGHNA adalah salah satu perlombaan di MBI BIG FAIR ke-18 berupa lomba DAI Bahasa Indonesia."
     ],
     penilaian: ["Penguasaan materi", "Ekspresi", "Gestur", "Ketepatan waktu"]
   }

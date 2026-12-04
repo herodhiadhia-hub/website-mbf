@@ -39,8 +39,8 @@
   mascotPanel.setAttribute("aria-label", "Maskot MBI Big Fair");
   mascotPanel.appendChild(el("div", "mascot-glow"));
   mascotFigure = el("img", "mascot-figure");
-  mascotFigure.src = "forest-explorer.png";
-  mascotFigure.alt = "Maskot penjelajah MBI Big Fair";
+  mascotFigure.src = "../assets/rusa.png";
+  mascotFigure.alt = "Maskot rusa MBI Big Fair";
   mascotFigure.draggable = false;
   mascotPanel.appendChild(mascotFigure);
   var mascotCaption = el("div", "mascot-caption");
