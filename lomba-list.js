@@ -34,7 +34,7 @@
   mascotPanel.setAttribute("aria-label", "Maskot MBI Big Fair");
   mascotPanel.appendChild(el("div", "mascot-glow"));
   mascotFigure = el("img", "mascot-figure");
-  mascotFigure.src = "assets/rusa.png";
+  mascotFigure.src = "assets/rusa b.png";
   mascotFigure.alt = "Maskot rusa MBI Big Fair";
   mascotFigure.draggable = false;
   mascotPanel.appendChild(mascotFigure);
