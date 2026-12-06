@@ -1,0 +1,19 @@
+Options -Indexes
+DirectoryIndex login.html
+RewriteEngine On
+
+# Blokir akses langsung ke konfigurasi yang berisi kredensial database.
+<Files "config.php">
+    Require all denied
+</Files>
+
+RewriteRule ^api/config\.php$ - [F,L]
+
+# Blokir akses langsung browser ke folder uploads
+RewriteRule ^uploads/ - [F,L]
+
+# Arahkan /api/nama-endpoint ke /api/nama-endpoint.php
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^api/([a-zA-Z0-9_-]+)$ api/$1.php [L,QSA]
+RewriteRule ^api/admin/([a-zA-Z0-9_-]+)$ api/admin/$1.php [L,QSA]
