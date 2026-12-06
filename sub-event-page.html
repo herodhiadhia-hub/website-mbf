@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0a0d17">
+  <title>MBI Big Fair - Sub Event</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Cinzel:wght@700;800&family=DM+Sans:wght@400;500;700&family=Plus+Jakarta+Sans:wght@400;700&display=swap" rel="stylesheet">
+
+  <!-- ★ CSS yang sama dengan halaman home (navbar, background, footer, efek muncul) ★ -->
+  <link rel="stylesheet" href="home.css">
+
+  <style>
+    /* Hanya gaya khusus halaman sub event.
+       Navbar, footer, background (.wrapper-bg) dan pop-up diambil dari home.css */
+
+    /* ===== SECTION 1: JUDUL (mengikuti background home) ===== */
+    .judul {
+      position: relative;
+      min-height: 100vh;
+      min-height: 100svh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem 1rem;
+      text-align: center;
+      isolation: isolate;
+      overflow: hidden;
+      background: transparent;
+    }
+
+    .pk__title {
+      margin: 0 auto;
+      max-width: 14ch;
+      font-family: "Anton", Impact, sans-serif;
+      font-weight: 400;
+      font-size: clamp(3.5rem, 11vw, 8rem);
+      line-height: 1;
+      text-transform: uppercase;
+      text-align: center;
+    }
+
+    .pk__sub {
+      margin: .9rem 0 0;
+      font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+      font-weight: 700;
+      font-size: 1.15rem;
+    }
+
+    .judul .pk__title,
+    .judul .pk__sub { color: #fff; }
+
+    /* ===== SECTION 2: KARTU (background transparan, ikut .wrapper-bg) ===== */
+    .kartu {
+      position: relative;
+      min-height: 100vh;
+      min-height: 100svh;
+      display: flex;
+      align-items: center;
+      padding: 3rem 1rem;
+      background: transparent;
+    }
+    .kartu .pk__grid { width: 100%; }
+
+    .pk__grid {
+      --pk-photo: 165px;
+      max-width: 1180px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 36px;
+      font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+    }
+    .pk__grid *, .pk__grid *::before, .pk__grid *::after { box-sizing: border-box; }
+
+    .pk__card {
+      position: relative;
+      width: 58%;
+      min-height: 230px;
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      padding: 24px 32px;
+      text-align: left;
+      background: linear-gradient(135deg, rgba(22, 51, 57, .85), rgba(15, 37, 43, .92));
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid rgba(48, 214, 187, .35);
+      border-radius: 20px;
+      box-shadow: 0 14px 30px rgba(0, 0, 0, .45);
+
+      --rx: 0deg;
+      --ry: 0deg;
+      --lift: 0px;
+      transform: perspective(900px) translateY(var(--lift)) rotateX(var(--rx)) rotateY(var(--ry));
+      transition: transform .35s cubic-bezier(.25, 1, .5, 1), border-color .35s ease, box-shadow .35s ease;
+      will-change: transform;
+    }
+
+    .pk__card:nth-child(odd) { align-self: flex-start; }
+    .pk__card:nth-child(even) { align-self: flex-end; }
+
+    .pk__card:hover { --lift: -6px; border-color: #30d6bb; }
+    .pk__card.is-tilting {
+      --lift: -14px;
+      transition: transform .12s ease-out, box-shadow .3s ease;
+      border-color: #30d6bb;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, .65), 0 0 22px rgba(48, 214, 187, .4);
+    }
+    .pk__card:focus-visible { outline: 3px solid #30d6bb; outline-offset: 4px; }
+
+    .pk__photo {
+      flex: none;
+      width: var(--pk-photo);
+      height: var(--pk-photo);
+      border-radius: 14px;
+      background: var(--foto) center / contain no-repeat, rgba(255, 255, 255, .93);
+      transition: transform .4s ease;
+    }
+
+    .pk__card:hover .pk__photo { transform: scale(1.06); }
+
+    .pk__info {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      text-align: left;
+    }
+
+    .pk__date {
+      margin: 0 0 .5rem;
+      font-family: "Anton", Impact, sans-serif;
+      font-size: 1.5rem;
+      letter-spacing: .02em;
+      color: #30d6bb;
+    }
+    .pk__name { margin: 0 0 .6rem; font-size: 1.3rem; line-height: 1.25; font-weight: 700; color: #fff; }
+    .pk__desc { margin: 0 0 18px; font-size: 1rem; line-height: 1.7; font-weight: 400; color: rgba(230, 215, 195, .9); }
+
+    .pk__foot {
+      width: 100%;
+      margin: .25rem 0 1rem;
+      padding-top: .75rem;
+      border-top: 1px solid rgba(255, 255, 255, .15);
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: .2rem;
+    }
+    .pk__place { font-weight: 700; color: #fff; }
+    .pk__time { font-size: .92rem; color: rgba(230, 215, 195, .78); }
+
+    .pk__link {
+      display: inline-block;
+      padding: 10px 22px;
+      border-radius: 10px;
+      background: #30d6bb;
+      color: #0f252b;
+      font-weight: 700;
+      text-decoration: none;
+      transition: background-color .25s ease, transform .2s ease;
+    }
+    .pk__link:hover { background: #e6d7c3; color: #0f252b; transform: translateX(4px); }
+    .pk__link:focus-visible { outline: 3px solid #30d6bb; outline-offset: 4px; }
+
+    @media (max-width: 768px) {
+      .pk__card {
+        width: 100%;
+        flex-direction: column;
+        gap: 16px;
+        padding: 24px 20px;
+        text-align: center;
+      }
+
+      .pk__photo { width: 140px; height: 140px; }
+      .pk__info { align-items: center; text-align: center; }
+      .pk__foot { align-items: center; }
+      .pk__link { align-self: center; }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="arcane-cursor-light" aria-hidden="true"></div>
+
+  <div class="site-shell">
+
+    <!-- ===== NAVBAR (sama dengan home) ===== -->
+    <header class="topbar">
+      <nav class="mbi-navbar">
+        <a href="homepage.html" class="nav-logo-btn" aria-label="MBF, ke beranda">
+          <img
+            src="assets/13.png"
+            alt="Logo MBI Big Fair"
+            style="height: 36px; width: 36px; border-radius: 50%; object-fit: cover;"
+          />
+          <span class="nav-brand-text">Mbi Big Fair</span>
+        </a>
+
+        <div class="nav-pill-container" id="navPill">
+          <div class="nav-indicator" id="navIndicator"></div>
+
+          <a href="homepage.html" class="nav-item">Home</a>
+          <a href="lomba-list.html" class="nav-item">Lomba</a>
+          <a href="sub-event-page.html" class="nav-item active">Sub Event</a>
+          <a href="galang-ceria.html" class="nav-item">Galcer</a>
+          <a href="grand-prize.html" class="nav-item">Grand Prize</a>
+          <a href="registration.html" class="nav-item">Daftar</a>
+        </div>
+
+        <a href="assets/celestial celebration.JPG" class="nav-profile-btn" id="navProfileBtn" aria-label="Halaman Profil">
+          <svg id="profileDefaultIcon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+            <circle cx="12" cy="7" r="4"></circle>
+          </svg>
+          <img id="profileAvatarImg" src="" alt="Foto Profil" style="display: none" />
+        </a>
+      </nav>
+    </header>
+
+    <!-- ===== BACKGROUND SAMA DENGAN HOME (assets/tu.png dari home.css) ===== -->
+    <div class="wrapper-bg">
+
+      <!-- SECTION 1: JUDUL -->
+      <section class="judul" id="judul" aria-labelledby="pk-judul">
+        <h2 class="pk__title" id="pk-judul">SUB EVENT OF OUR BIGGEST EVENT</h2>
+      </section>
+
+      <!-- SECTION 2: KARTU -->
+      <section class="kartu" id="prekenlana" aria-label="Daftar sub event">
+        <div class="pk__grid">
+
+          <article class="pk__card" data-href="sub-event-detail-full.html?id=1">
+            <div class="pk__photo" style="--foto: url('assets/ilc.png')" role="img" aria-label="Foto Sub Event 1"></div>
+            <div class="pk__info">
+              <div class="pk__date">12 <small>Jan 2027</small></div>
+              <h3 class="pk__name">ILC</h3>
+              <p class="pk__desc">Indonesia Leadership Competition.</p>
+              <div class="pk__foot">
+                <span class="pk__place">Area Madrasah</span>
+                <span class="pk__time">08.00 WIB - Sampai Selesai · Siswa/Siswi SMP-SMA Sederajat</span>
+              </div>
+              <a class="pk__link" href="#daftar">Daftar kegiatan ini</a>
+            </div>
+          </article>
+
+          <article class="pk__card" data-href="sub-event-detail-full.html?id=2">
+            <div class="pk__photo" style="--foto: url('assets/ipnas.png')" role="img" aria-label="Foto Sub Event 2"></div>
+            <div class="pk__info">
+              <div class="pk__date">19 <small>Jan 2027</small></div>
+              <h3 class="pk__name">IPNAS</h3>
+              <p class="pk__desc">INSPIRASI NASIONAL</p>
+              <div class="pk__foot">
+                <span class="pk__place">MASJID RAYA KHAC</span>
+                <span class="pk__time">GS Datang - Selsai · Santri dan santriwati</span>
+              </div>
+              <a class="pk__link" href="#daftar">Daftar kegiatan ini</a>
+            </div>
+          </article>
+
+          <article class="pk__card" data-href="sub-event-detail-full.html?id=3">
+            <div class="pk__photo" style="--foto: url('assets/bedbuk.png')" role="img" aria-label="Foto Sub Event 3"></div>
+            <div class="pk__info">
+              <div class="pk__date">26 <small>Jan 2027</small></div>
+              <h3 class="pk__name">BEDBUK</h3>
+              <p class="pk__desc">Bedah Buku beresama penulis</p>
+              <div class="pk__foot">
+                <span class="pk__place">lapangan MSC &amp; Area Madrasah</span>
+                <span class="pk__time">09.00 WIB - selasai · Umum</span>
+              </div>
+              <a class="pk__link" href="#daftar">Daftar kegiatan ini</a>
+            </div>
+          </article>
+
+        </div>
+      </section>
+
+      <!-- ===== FOOTER (markup & gaya sama dengan home, gaya dari home.css) ===== -->
+      <footer id="footer">
+        <div class="footer-wrapper">
+
+          <div class="footer-brand-row">
+            <img src="assets/13.png" alt="Logo MBI Big Fair" class="footer-logo" onerror="this.style.display='none'">
+            <h2 class="footer-title">MBI BIG FAIR 2027</h2>
+          </div>
+
+          <div class="footer-tagline">
+            <p>BENTANG PESONA BUANA, GITA SEMESTA MERAJUT ASA</p>
+            <p class="tagline-quote">"MAHADHIPA AKSARAYA"</p>
+            <p>MAU MBI AMANATUL UMMAH</p>
+          </div>
+
+          <div class="footer-socials">
+            <a href="https://instagram.com/" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+              <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+              </svg>
+            </a>
+
+            <a href="https://tiktok.com/" target="_blank" rel="noopener noreferrer" aria-label="TikTok">
+              <svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor">
+                <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/>
+              </svg>
+            </a>
+
+            <a href="https://youtube.com/" target="_blank" rel="noopener noreferrer" aria-label="YouTube">
+              <svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor">
+                <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
+              </svg>
+            </a>
+
+            <a href="mailto:emailkamu@gmail.com" aria-label="Email">
+              <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                <polyline points="22,6 12,13 2,6"></polyline>
+              </svg>
+            </a>
+          </div>
+        </div>
+      </footer>
+
+    </div><!-- /.wrapper-bg -->
+  </div><!-- /.site-shell -->
+
+  <!-- Efek yang sama dengan home (kursor bercahaya & daun) -->
+  <script src="cursor.js"></script>
+  <script src="daun.js"></script>
+
+  <script>
+    // Efek miring saat kursor di atas kartu
+    (function () {
+      var canHover = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+      var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (!canHover || reduce) return;
+
+      var MAX = 10;
+
+      document.querySelectorAll('.pk__card').forEach(function (card) {
+        card.addEventListener('pointermove', function (e) {
+          var r = card.getBoundingClientRect();
+          var x = (e.clientX - r.left) / r.width - 0.5;
+          var y = (e.clientY - r.top) / r.height - 0.5;
+          card.style.setProperty('--ry', (x * MAX * 2) + 'deg');
+          card.style.setProperty('--rx', (-y * MAX * 2) + 'deg');
+          card.classList.add('is-tilting');
+        });
+        card.addEventListener('pointerleave', function () {
+          card.classList.remove('is-tilting');
+          card.style.setProperty('--rx', '0deg');
+          card.style.setProperty('--ry', '0deg');
+        });
+      });
+    })();
+
+    // Kartu bisa diklik untuk membuka halaman detail
+    document.querySelectorAll('.pk__card[data-href]').forEach(function (card) {
+      card.setAttribute('role', 'link');
+      card.setAttribute('tabindex', '0');
+      card.style.cursor = 'pointer';
+
+      function buka() { window.location.href = card.dataset.href; }
+
+      card.addEventListener('click', function (e) {
+        if (e.target.closest('a')) return;
+        buka();
+      });
+      card.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter' && !e.target.closest('a')) buka();
+      });
+    });
+
+    // Bubble navbar
+    document.addEventListener("DOMContentLoaded", function () {
+      var navItems = document.querySelectorAll(".nav-item");
+      var indicator = document.getElementById("navIndicator");
+      var isClicking = false;
+
+      function moveIndicator(el) {
+        if (!el || !indicator) return;
+        indicator.style.width = el.offsetWidth + "px";
+        indicator.style.transform = "translateX(" + el.offsetLeft + "px)";
+      }
+      function setActiveItem(el) {
+        if (!el) return;
+        navItems.forEach(function (n) { n.classList.remove("active"); });
+        el.classList.add("active");
+        moveIndicator(el);
+      }
+
+      var initialActive = document.querySelector(".nav-item.active");
+      if (initialActive) setTimeout(function () { moveIndicator(initialActive); }, 100);
+
+      navItems.forEach(function (item) {
+        item.addEventListener("mouseenter", function () { setActiveItem(item); });
+        item.addEventListener("click", function () {
+          isClicking = true;
+          setActiveItem(item);
+          setTimeout(function () { isClicking = false; }, 800);
+        });
+      });
+
+      window.addEventListener("scroll", function () {
+        if (isClicking) return;
+        var currentId = "";
+        navItems.forEach(function (item) {
+          var id = item.getAttribute("href");
+          if (id && id.startsWith("#")) {
+            var sec = document.querySelector(id);
+            if (sec && window.scrollY >= sec.offsetTop - 150) currentId = id;
+          }
+        });
+        if (currentId) {
+          navItems.forEach(function (item) {
+            if (item.getAttribute("href") === currentId) setActiveItem(item);
+          });
+        }
+      });
+
+      window.addEventListener("resize", function () {
+        moveIndicator(document.querySelector(".nav-item.active"));
+      });
+    });
+
+    // Efek muncul saat discroll (sama dengan home)
+    document.addEventListener("DOMContentLoaded", function () {
+      var selectors = [".judul > .pk__title", ".judul > .pk__sub", ".pk__card", ".footer-wrapper > *"];
+      var elements = Array.prototype.slice.call(document.querySelectorAll(selectors.join(",")));
+      var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+      if (!elements.length) return;
+
+      if (reduceMotion.matches || !("IntersectionObserver" in window)) {
+        elements.forEach(function (el) { el.classList.add("pop-up-visible"); });
+        return;
+      }
+
+      elements.forEach(function (el, index) {
+        el.classList.add("pop-up");
+        el.style.setProperty("--pop-up-delay", ((index % 5) * 70) + "ms");
+
+        // Lepas kelas pop-up setelah muncul supaya tidak mengganggu efek miring kartu
+        el.addEventListener("transitionend", function (e) {
+          if (e.target !== el || e.propertyName !== "opacity") return;
+          if (!el.classList.contains("pop-up-visible")) return;
+          el.classList.remove("pop-up", "pop-up-visible");
+          el.style.removeProperty("--pop-up-delay");
+        });
+      });
+
+      var observer = new IntersectionObserver(function (entries, obs) {
+        entries.forEach(function (entry) {
+          if (!entry.isIntersecting) return;
+          entry.target.classList.add("pop-up-visible");
+          obs.unobserve(entry.target);
+        });
+      }, { threshold: 0.12, rootMargin: "0px 0px -40px 0px" });
+
+      elements.forEach(function (el) { observer.observe(el); });
+    });
+  </script>
+</body>
+</html>

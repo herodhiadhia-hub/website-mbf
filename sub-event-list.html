@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Event</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Plus+Jakarta+Sans:wght@400;700&display=swap" rel="stylesheet">
+
+  <style>
+    /* ==========================================================
+       SECTION 1: JUDUL (satu layar penuh)
+       ========================================================== */
+    .judul {
+      position: relative;
+      min-height: 100vh;
+      min-height: 100svh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem 1rem;
+      text-align: center;
+    }
+
+    .judul {
+      isolation: isolate;
+      overflow: hidden;
+
+      /* ★ GANTI BACKGROUND SECTION JUDUL (warna cadangan) DI SINI ★
+         Warna ini tampil sebelum video siap, atau kalau video dihapus.
+         Contoh: background: #0b1f3a; */
+      background: #111;
+    }
+
+    /* ★ GANTI VIDEO SECTION JUDUL: ubah nama file di tag <video> pada HTML
+         (cari tulisan "GANTI VIDEO" di bawah) */
+    .judul__video {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: -2;
+    }
+
+    /* Lapisan gelap supaya tulisan terbaca.
+       ★ GANTI TEBAL GELAPNYA DI SINI: angka .45 (0 = tanpa lapisan, 1 = hitam penuh) */
+    .judul::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: rgba(0, 0, 0, .45);
+      z-index: -1;
+    }
+
+    .judul .pk__title,
+    .judul .pk__sub,
+    .judul .turun { color: #fff; }
+
+    .pk__title {
+      margin: 0 auto;
+      max-width: 14ch;
+      font-family: "Anton", Impact, sans-serif;
+      font-weight: 400;
+      font-size: clamp(3.5rem, 11vw, 8rem);
+      line-height: 1;
+      text-transform: uppercase;
+      text-align: center;
+    }
+
+    .pk__sub {
+      margin: .9rem 0 0;
+      font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+      font-weight: 700;
+      font-size: 1.15rem;
+      color: #000;
+    }
+
+    /* ==========================================================
+       SECTION 2: KARTU (satu layar penuh)
+       ========================================================== */
+    .kartu {
+      position: relative;
+      min-height: 100vh;
+      min-height: 100svh;
+      display: flex;
+      align-items: center;
+      padding: 3rem 1rem;
+
+        /* ★ GANTI BACKGROUND SECTION KARTU DI SINI ★ */
+  background: url(assets/sore.png);
+}
+    .kartu .pk__grid { width: 100%; }
+
+    .pk__grid {
+      --pk-photo: 168px;
+
+      max-width: 1180px;
+      margin: 0 auto;
+      display: grid;
+      gap: 2rem;
+      grid-template-columns: 1fr;
+      align-items: stretch;
+      font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+    }
+    .pk__grid *, .pk__grid *::before, .pk__grid *::after { box-sizing: border-box; }
+
+    @media (min-width: 900px) {
+      .pk__grid { grid-template-columns: repeat(3, 1fr); }
+    }
+
+    /* Kartu */
+    .pk__card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      min-height: 460px;
+      padding: 3.25rem 2.25rem;
+      background: #fff;          /* ★ GANTI WARNA KARTU DI SINI */
+      color: #1b1b1b;
+      border: 1px solid #cfcfcf;
+      border-radius: 16px;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, .35);
+
+      /* efek miring saat kursor di atas kartu */
+      --rx: 0deg;
+      --ry: 0deg;
+      --lift: 0px;
+      transform: perspective(900px) translateY(var(--lift)) rotateX(var(--rx)) rotateY(var(--ry));
+      transition: transform .5s cubic-bezier(.2, .8, .2, 1), box-shadow .5s ease;
+      will-change: transform;
+    }
+    .pk__card.is-tilting {
+      --lift: -14px;
+      transition: transform .12s ease-out, box-shadow .3s ease;
+      box-shadow: 0 24px 40px rgba(0, 0, 0, .45);
+    }
+    .pk__card:focus-visible { outline: 3px solid #1b1b1b; outline-offset: 4px; }
+
+    /* Foto bulat (isinya diganti lewat HTML, lihat tulisan "GANTI FOTO EVENT") */
+    .pk__photo {
+      flex: none;
+      width: var(--pk-photo);
+      height: var(--pk-photo);
+      margin-bottom: 1.25rem;
+      border-radius: 50%;
+      background: var(--foto) center / cover no-repeat, #e4e4e4;
+    }
+
+    .pk__date {
+      margin: 0 0 .5rem;
+      font-family: "Anton", Impact, sans-serif;
+      font-size: 1.5rem;
+      letter-spacing: .02em;
+    }
+    .pk__name { margin: 0 0 .6rem; font-size: 1.3rem; line-height: 1.25; font-weight: 700; color: #111; }
+    .pk__desc { margin: 0; font-size: 1rem; line-height: 1.7; font-weight: 400; color: #333; flex: 1; }
+
+    .pk__foot {
+      width: 100%;
+      margin-top: 1.5rem;
+      padding-top: 1rem;
+      border-top: 1px solid rgba(0, 0, 0, .15);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: .2rem;
+    }
+    .pk__place { font-weight: 700; color: #111; }
+    .pk__time { font-size: .92rem; color: #555; }
+
+    .pk__link {
+      margin: 1rem 0 1.25rem;
+      color: #111;
+      font-weight: 700;
+      text-decoration: none;
+      border-bottom: 2px solid transparent;
+    }
+    .pk__link:hover { border-bottom-color: #111; }
+    .pk__link:focus-visible { outline: 3px solid #1b1b1b; outline-offset: 4px; }
+    #footer {
+  background: url(assets/windows.png); /* Background hitam dihilangkan (transparan) */
+  color: #e6d7c3;
+  padding: 72px 20px;
+  text-align: center;
+  font-family: "DM Sans", sans-serif;
+}
+
+.footer-wrapper {
+  max-width: 720px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* Baris Logo + Judul Besar */
+.footer-brand-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.footer-logo {
+  width: 54px;
+  height: 54px;
+  object-fit: contain;
+}
+
+.footer-title {
+  font-family: "Cinzel", Georgia, serif;
+  font-size: clamp(1.8rem, 4vw, 2.5rem);
+  font-weight: 800;
+  color: #6923a3; /* Catatan: Ubah ke #010b09 jika background wrapper kamu terang/krem */
+  letter-spacing: 0.04em;
+  margin: 0;
+}
+
+/* Tagline 2 Baris */
+.footer-tagline {
+  margin-bottom: 32px;
+}
+
+.footer-tagline p {
+  font-size: 1rem;
+  line-height: 1.6;
+  color: rgba(207, 134, 39, 0.85); /* Ubah ke rgba(1, 11, 9, 0.8) jika wrapper terang */
+  margin: 0;
+}
+
+.footer-tagline .tagline-quote {
+  margin-top: 2px;
+}
+
+/* Deretan Ikon Sosial Media */
+.footer-socials {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 24px;
+}
+
+.footer-socials a {
+  color: rgba(230, 215, 195, 0.8); /* Ubah ke #010b09 jika wrapper terang */
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  transition:
+    color 0.25s ease,
+    transform 0.25s ease;
+}
+
+.footer-socials a:hover {
+  color: #30d6bb; /* Ubah ke #0f766e jika wrapper terang agar kontras */
+  transform: translateY(-4px);
+}
+
+/* Responsif Layar HP Kecil */
+@media (max-width: 480px) {
+  .footer-brand-row {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .footer-socials {
+    gap: 18px;
+  }
+}
+  </style>
+</head>
+
+<body>
+
+  <!-- ==========================================================
+       SECTION 1: JUDUL
+       ========================================================== -->
+  <section class="judul" id="judul" aria-labelledby="pk-judul">
+
+    <!-- Video latar section -->
+    <video class="judul__video" autoplay muted loop playsinline preload="auto">
+      <source src="assets/teaser.mp4" type="video/mp4">
+    </video>
+
+    <!-- ★ GANTI TULISAN JUDUL DI SINI ★ -->
+    <h2 class="pk__title" id="pk-judul">SUB EVENT OF OUR BIGGEST EVENT</h2>
+  </section>
+
+
+  <!-- ==========================================================
+       SECTION 2: KARTU
+       ========================================================== -->
+  <section class="kartu" id="prekenlana" aria-label="Daftar sub event">
+    <div class="pk__grid">
+
+      <!-- ===== KARTU 1 ===== -->
+      <article class="pk__card" data-href="sub-event-detail-full.html?id=1">
+        <!-- ★ GANTI FOTO EVENT 1 DI SINI: ubah 'foto-1.jpg' (contoh: 'img/ilc.jpg') ★ -->
+        <div class="pk__photo" style="--foto: url('assets/poto%20pedah.jpg')" role="img" aria-label="Foto Sub Event 1"></div>
+        <div class="pk__date">12 <small>Jan 2027</small></div>
+        <h3 class="pk__name">ILC</h3>
+        <p class="pk__desc">Indonesia Leadership Competition.</p>
+        <div class="pk__foot">
+          <span class="pk__place">Area Madrasah</span>
+          <span class="pk__time">08.00 WIB - Sampai Selesai · Siswa/Siswi SMP-SMA Sederajat</span>
+        </div>
+        <a class="pk__link" href="#daftar">Daftar kegiatan ini</a>
+      </article>
+
+      <!-- ===== KARTU 2 ===== -->
+      <article class="pk__card" data-href="sub-event-detail-full.html?id=2">
+        <!-- ★ GANTI FOTO EVENT 2 DI SINI: ubah 'foto-2.jpg' (contoh: 'img/ipnas.jpg') ★ -->
+        <div class="pk__photo" style="--foto: url('assets/tinju.jpg')" role="img" aria-label="Foto Sub Event 2"></div>
+        <div class="pk__date">19 <small>Jan 2027</small></div>
+        <h3 class="pk__name">IPNAS</h3>
+        <p class="pk__desc">INSPIRASI NASIONAL</p>
+        <div class="pk__foot">
+          <span class="pk__place">MASJID RAYA KHAC</span>
+          <span class="pk__time">GS Datang - Selsai · Santri dan santriwati</span>
+        </div>
+        <a class="pk__link" href="#daftar">Daftar kegiatan ini</a>
+      </article>
+
+      <!-- ===== KARTU 3 ===== -->
+      <article class="pk__card" data-href="sub-event-detail-full.html?id=3">
+        <!-- ★ GANTI FOTO EVENT 3 DI SINI: ubah 'foto-3.jpg' (contoh: 'img/bedbuk.jpg') ★ -->
+        <div class="pk__photo" style="--foto: url('assets/perguruan%20tinggi.jpg')" role="img" aria-label="Foto Sub Event 3"></div>
+        <div class="pk__date">26 <small>Jan 2027</small></div>
+        <h3 class="pk__name">BEDBUK</h3>
+        <p class="pk__desc">Bedah Buku beresama penulis</p>
+        <div class="pk__foot">
+          <span class="pk__place">lapangan MSC &amp; Area Madrasah</span>
+          <span class="pk__time">09.00 WIB - selasai · Umum</span>
+        </div>
+        <a class="pk__link" href="#daftar">Daftar kegiatan ini</a>
+      </article>
+
+    </div>
+  </section>
+
+  <script>
+    // Efek miring saat kursor di atas kartu
+    (function () {
+      var canHover = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+      var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (!canHover || reduce) return;
+
+      var MAX = 10; // sudut miring maksimal (derajat)
+
+      document.querySelectorAll('.pk__card').forEach(function (card) {
+        card.addEventListener('pointermove', function (e) {
+          var r = card.getBoundingClientRect();
+          var x = (e.clientX - r.left) / r.width - 0.5;
+          var y = (e.clientY - r.top) / r.height - 0.5;
+
+          card.style.setProperty('--ry', (x * MAX * 2) + 'deg');
+          card.style.setProperty('--rx', (-y * MAX * 2) + 'deg');
+          card.classList.add('is-tilting');
+        });
+
+        card.addEventListener('pointerleave', function () {
+          card.classList.remove('is-tilting');
+          card.style.setProperty('--rx', '0deg');
+          card.style.setProperty('--ry', '0deg');
+        });
+      });
+    })();
+
+    // Kartu bisa diklik untuk membuka halaman detail
+    document.querySelectorAll('.pk__card[data-href]').forEach(function (card) {
+      card.setAttribute('role', 'link');
+      card.setAttribute('tabindex', '0');
+      card.style.cursor = 'pointer';
+
+      function buka() {
+        window.location.href = card.dataset.href;
+      }
+
+      card.addEventListener('click', function (e) {
+        if (e.target.closest('a')) return;
+        buka();
+      });
+
+      card.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter' && !e.target.closest('a')) buka();
+      });
+    });
+  </script>
+
+</body>
+</html>
+<title>MBI Big Fair</title>
+    <link rel="stylesheet" href="home.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <!-- Link Google Fonts (Cinzel & DM Sans) yang sudah diperbaiki -->
+    <link href="https://googleapis.com" rel="stylesheet" />
+    <!-- Link Font Awesome CSS yang sudah diperbaiki -->
+    <link rel="stylesheet" href="https://cloudflare.com" />
+  </head>
+<!-- tambahin mungkin yang kurang tapi untuk ikon situs itu cloudflare \-->
+
+<!-- Div 7 : Footer -->
+<footer id="footer">
+  <div class="footer-wrapper">
+    <!-- Logo & Nama Acara -->
+    <div class="footer-brand-row">
+      <img
+        src="assets/13.png"
+        alt="Logo MBI Big Fair"
+        class="footer-logo"
+      />
+      <h2 class="footer-title">MBI BIG FAIR 2027</h2>
+    </div>
+
+    <!-- Tagline / Deskripsi Singkat -->
+    <div class="footer-tagline">
+      <p>BENTANG PESONA BUANA, GITA SEMESTA MERAJUT ASA</p>
+      <p class="tagline-quote">"MAHADHIPA AKSARAYA"</p>
+      <p>MAU MBI AMANATUL UMMAH</p>
+    </div>
+
+    <!-- Deretan Ikon Sosial Media (Versi SVG Mandiri - Pasti Muncul) -->
+    <div class="footer-socials">
+      <!-- Instagram -->
+      <a
+        href="https://instagram.com"
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Instagram"
+      >
+        <svg
+          viewBox="0 0 24 24"
+          width="26"
+          height="26"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+          <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+          <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+        </svg>
+      </a>
+
+      <!-- TikTok -->
+      <a
+        href="https://tiktok.com"
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="TikTok"
+      >
+        <svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor">
+          <path
+            d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"
+          />
+        </svg>
+      </a>
+
+      <!-- YouTube -->
+      <a
+        href="https://youtube.com"
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="YouTube"
+      >
+        <svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor">
+          <path
+            d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"
+          />
+        </svg>
+      </a>
+
+      <!-- Email -->
+      <a href="mailto:emailkamu@gmail.com" aria-label="Email">
+        <svg
+          viewBox="0 0 24 24"
+          width="26"
+          height="26"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <path
+            d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"
+          ></path>
+          <polyline points="22,6 12,13 2,6"></polyline>
+        </svg>
+      </a>
+    </div>
+  </div>
+</footer>
