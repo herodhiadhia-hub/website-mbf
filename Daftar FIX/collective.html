@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pendaftaran Kolektif — MBI BIG FAIR 18</title>
+  <link rel="stylesheet" href="daftar.css?v=5">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand" aria-label="MBI BIG FAIR 18">
+      <img class="brand-logo" src="assets/logo-mbf18.png" alt="" width="34" height="34">
+      <span class="brand-full">MBI BIG FAIR <span>18</span></span>
+      <span class="brand-mobile">MBF 18</span>
+    </div>
+    <nav class="top-menu" aria-label="Navigasi utama">
+      <a href="dashboard.html" class="btn btn-dark">Dashboard</a>
+    </nav>
+  </header>
+
+  <main class="main-content centered-main collective-registration-page">
+    <section class="section-heading">
+      <h1 class="page-title">Pendaftaran Lomba Kolektif</h1>
+      <p class="section-subtitle">Daftarkan banyak tim sekaligus menggunakan satu spreadsheet dan unggah satu bukti pembayaran untuk seluruh tim. Tidak perlu memilih cabang lomba di halaman ini.</p>
+    </section>
+
+    <form id="collectiveRegistrationForm">
+      <section class="doc-card">
+        <h2 class="block-title">Data Peserta Kolektif</h2>
+        <p class="section-subtitle">Unduh template, isi data semua tim yang didaftarkan, lalu unggah file spreadsheet tersebut.</p>
+        <div class="field-group">
+          <a href="https://docs.google.com/spreadsheets/d/1i8277oQOIPnwd2WQ2ZIFDgTX4pJxxDQQTmrW4X-WTRA/export?format=xlsx"
+             class="btn btn-outline"
+             target="_blank"
+             rel="noopener">
+            Download Template Excel Kolektif
+          </a>
+        </div>
+        <div class="field-group">
+          <label for="collectiveExcelFile" class="field-label">Upload Spreadsheet Kolektif <span class="req">*</span></label>
+          <input type="file" id="collectiveExcelFile" name="collectiveExcelFile" class="input-box" accept=".xls,.xlsx,.csv" required>
+        </div>
+      </section>
+
+      <section class="doc-card">
+        <h2 class="block-title">Bukti Pembayaran</h2>
+        <p class="section-subtitle">Unggah satu bukti pembayaran untuk seluruh tim. Pastikan total pembayaran sesuai rincian yang dicantumkan pada spreadsheet.</p>
+        <div class="field-group">
+          <label for="collectivePaymentProof" class="field-label">Bukti Pembayaran Kolektif <span class="req">*</span></label>
+          <input type="file" id="collectivePaymentProof" name="paymentProof" class="input-box" accept=".jpg,.jpeg,.png,.pdf" required>
+        </div>
+      </section>
+
+      <div id="collectiveRegisterError" class="registration-error hidden" role="alert"></div>
+      <div class="form-actions">
+        <a href="dashboard.html" class="btn btn-outline">Batal</a>
+        <button type="submit" id="collectiveRegisterSubmit" class="btn btn-dark">Kirim Pendaftaran Kolektif</button>
+      </div>
+    </form>
+  </main>
+
+  <script src="app.js?v=16"></script>
+  <script>
+    initCollectiveRegistrationPage();
+  </script>
+</body>
+</html>

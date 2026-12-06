@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f6f4ea">
+  <title>MBI BIG FAIR 18 — Enchanted Forest</title>
+  <script>
+    if (window.location.hash !== '#competitions') {
+      window.location.replace('login.html');
+    }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="daftar.css?v=4">
+</head>
+<body class="home-page">
+
+  <header class="topbar">
+    <div class="brand" aria-label="MBI BIG FAIR 18">
+      <img class="brand-logo" src="assets/logo-mbf18.png" alt="" width="34" height="34">
+      <span class="brand-full">MBI BIG FAIR <span>18</span></span>
+      <span class="brand-mobile">MBF 18</span>
+    </div>
+    <nav class="top-menu" aria-label="Navigasi utama">
+      <a href="dashboard.html" class="btn btn-dark">Dashboard</a>
+    </nav>
+  </header>
+
+  <main class="home-main">
+    <section class="home-hero" aria-labelledby="home-title">
+      <img class="home-logo" src="assets/logo-mbf18.png" alt="Logo MBI Big Fair 18">
+      <p class="home-eyebrow">MENGHADIRKAN SEMANGAT KOMPETISI DAN KREATIVITAS</p>
+      <h1 id="home-title">MBI Big Fair <span>18th</span></h1>
+      <p class="home-tagline">Menjelajah ilmu, berkreasi, dan bertumbuh bersama.</p>
+      <a class="home-cta" href="#competitions">Daftar Lomba <span aria-hidden="true">↓</span></a>
+    </section>
+
+    <p id="catalogSessionNotice" class="section-subtitle hidden" role="status"></p>
+    <section id="competitions" class="home-section catalog-section">
+      <div class="home-section-heading">
+        <p class="home-kicker">TUNJUKKAN POTENSIMU</p>
+        <h2>Cabang Lomba</h2>
+        <p class="home-section-note">Semua cabang lomba tersedia untuk pendaftaran single.</p>
+      </div>
+      <div id="competitionCatalog" class="catalog-grid"></div>
+    </section>
+
+    <section id="sub-events" class="home-section catalog-section">
+      <div class="home-section-heading">
+        <p class="home-kicker">KEGIATAN PILIHAN</p>
+        <h2>Sub-Event</h2>
+        <p class="home-section-note">Sub-event yang diadakan: Galang Ceria dan ILC.</p>
+      </div>
+      <div id="eventCatalog" class="catalog-grid"></div>
+    </section>
+
+  </main>
+
+  <footer class="home-footer">MBI BIG FAIR 18 <span>·</span> Enchanted Forest</footer>
+
+  <script src="app.js?v=16"></script>
+  <script>
+    initCatalogPage();
+  </script>
+</body>
+</html>

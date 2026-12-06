@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Account Settings — MBI BIG FAIR 18</title>
+  <link rel="preconnect" href="https://googleapis.com">
+  <link href="https://googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="daftar.css?v=1">
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="brand" aria-label="MBI BIG FAIR 18">
+      <img class="brand-logo" src="assets/logo-mbf18.png" alt="" width="34" height="34">
+      <span class="brand-full">MBI BIG FAIR <span>18</span></span>
+      <span class="brand-mobile">MBF 18</span>
+    </div>
+    <nav class="top-menu">
+      <a href="daftar.html#competitions">Competitions ⌄</a>
+      <a href="profile.html" class="user-pill">
+        <span id="navAvatar" class="user-avatar">MB</span>
+        <span id="navUserName">akun@email.com</span>
+      </a>
+    </nav>
+  </header>
+
+  <div class="app-layout">
+    <aside id="sidebarContainer" class="sidebar"></aside>
+
+    <main class="main-content">
+      <div class="section-heading">
+        <h1 class="page-title">Account Profile</h1>
+        <p class="section-subtitle">Kelola kontak utama dan keamanan akun yang digunakan bersama untuk seluruh pendaftaran tim maupun individu.</p>
+      </div>
+
+      <form id="profileForm">
+        <section class="two-col-section no-border">
+          <!-- Kolom Kiri: Contact Information -->
+          <div>
+            <h2 class="block-title">Contact Information</h2>
+            <div class="field-group">
+              <label for="profWa" class="field-label">WhatsApp Phone Number <span class="req">*</span></label>
+              <input type="tel" id="profWa" class="input-box" required placeholder="0812xxxxxxxx">
+            </div>
+            <div class="field-group">
+              <label for="profInstitution" class="field-label">Nama Sekolah / Institusi <span class="req">*</span></label>
+              <input type="text" id="profInstitution" class="input-box" required>
+            </div>
+            <div class="field-group">
+              <label for="profProvince" class="field-label">Provinsi <span class="req">*</span></label>
+              <input type="text" id="profProvince" class="input-box" maxlength="120" required>
+            </div>
+            <div class="field-group">
+              <label for="profCity" class="field-label">Kota / Kabupaten <span class="req">*</span></label>
+              <input type="text" id="profCity" class="input-box" maxlength="120" required>
+            </div>
+          </div>
+
+          <!-- Kolom Kanan: Account Security -->
+          <div>
+            <h2 class="block-title">Account Security</h2>
+            <div class="field-group">
+              <label for="profEmail" class="field-label">Email <span class="req">*</span></label>
+              <input type="email" id="profEmail" class="input-box" required placeholder="nama@email.com">
+            </div>
+            <div class="field-group">
+              <label for="profPass" class="field-label">Password Baru</label>
+              <div class="password-input-wrap">
+                <input type="password" id="profPass" class="input-box" minlength="6" autocomplete="new-password">
+                <button type="button" id="togglePassBtn" class="btn-eye" aria-label="Tampilkan password">👁</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <div class="form-actions">
+          <button type="submit" class="btn btn-dark">Simpan Perubahan Akun</button>
+        </div>
+      </form>
+    </main>
+  </div>
+
+  <!-- Custom Popup Notifikasi -->
+  <div id="forestModal" class="forest-modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="forest-modal-card">
+      <div class="forest-modal-icon">✓</div>
+      <h3 id="forestModalTitle" class="forest-modal-title">Berhasil Disimpan</h3>
+      <p id="forestModalMsg" class="forest-modal-msg">Profil berhasil diperbarui!</p>
+      <button type="button" id="forestModalClose" class="btn btn-dark forest-modal-btn">Mengerti</button>
+    </div>
+  </div>
+
+  <script src="app.js?v=16"></script>
+  <script>
+    initProfilePage();
+  </script>
+</body>
+</html>

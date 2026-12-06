@@ -27,7 +27,7 @@
         '<a href="sub-event-page.html" class="nav-item">Sub Event</a>' +
         '<a href="galang-ceria.html" class="nav-item">Galcer</a>' +
         '<a href="grand-prize.html" class="nav-item">Grand Prize</a>' +
-        '<a href="registration.html" class="nav-item">Daftar</a>' +
+        '<a href="Daftar%20FIX/login.html" class="nav-item">Daftar</a>' +
       '</div>' +
       '<a href="grand-prize.html" class="nav-profile-btn" aria-label="Halaman Profil">' +
         '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' +

@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin — MBI BIG FAIR 18</title>
+  <link rel="stylesheet" href="daftar.css?v=6">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand" aria-label="MBI BIG FAIR 18">
+      <img class="brand-logo" src="assets/logo-mbf18.png" alt="" width="34" height="34">
+      <span class="brand-full">MBI BIG FAIR <span>18</span></span>
+      <span class="brand-mobile">MBF 18</span>
+    </div>
+    <nav class="top-menu" aria-label="Navigasi admin">
+      <a href="/api/logout" class="btn btn-outline">Keluar</a>
+    </nav>
+  </header>
+
+  <main class="main-content admin-page">
+    <section class="section-heading">
+      <h1 class="page-title">Panel Admin</h1>
+      <p class="section-subtitle">Tinjau pendaftaran, periksa berkas, verifikasi pembayaran, dan perbarui data akun peserta.</p>
+    </section>
+
+    <p id="adminStatus" class="admin-status" role="status">Memuat data admin...</p>
+
+    <section class="admin-section">
+      <h2 class="block-title">Pendaftaran</h2>
+      <div class="admin-table-wrap">
+        <table class="admin-table">
+          <thead>
+            <tr>
+              <th>Pendaftaran</th>
+              <th>Akun / Tim</th>
+              <th>Pembayaran</th>
+              <th>Berkas</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody id="adminRegistrationRows"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="admin-section">
+      <h2 class="block-title">Akun Peserta</h2>
+      <div class="admin-table-wrap">
+        <table class="admin-table admin-account-table">
+          <thead>
+            <tr>
+              <th>Email</th>
+              <th>WhatsApp</th>
+              <th>Institusi</th>
+              <th>Provinsi</th>
+              <th>Kota / Kabupaten</th>
+              <th>Aksi</th>
+            </tr>
+          </thead>
+          <tbody id="adminAccountRows"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script src="admin.js?v=1"></script>
+</body>
+</html>

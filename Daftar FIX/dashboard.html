@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Overview — MBI BIG FAIR 18</title>
+  <link rel="preconnect" href="https://googleapis.com">
+  <link href="https://googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="daftar.css?v=2">
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="brand" aria-label="MBI BIG FAIR 18">
+      <img class="brand-logo" src="assets/logo-mbf18.png" alt="" width="34" height="34">
+      <span class="brand-full">MBI BIG FAIR <span>18</span></span>
+      <span class="brand-mobile">MBF 18</span>
+    </div>
+    <nav class="top-menu">
+      <a href="daftar.html#competitions">Competitions ⌄</a>
+      <a href="profile.html" class="user-pill">
+        <span id="navAvatar" class="user-avatar">MB</span>
+        <span id="navUserName">Peserta</span>
+      </a>
+    </nav>
+  </header>
+
+  <div class="app-layout">
+    <aside id="sidebarContainer" class="sidebar"></aside>
+
+    <main class="main-content">
+      <div class="overview-grid">
+        <!-- Kolom Tengah: Daftar Aktivitas & Detail -->
+        <section>
+          <div class="overview-header">
+            <div>
+              <h1 class="page-title">Overview</h1>
+              <p id="nearestSubtitle" class="section-subtitle">Memuat jadwal terdekat...</p>
+            </div>
+            <div class="overview-registration-actions">
+              <a href="daftar.html#competitions" class="btn btn-dark">Daftar Lomba Single</a>
+              <a href="collective.html" class="btn btn-outline">Daftar Lomba Kolektif</a>
+            </div>
+          </div>
+
+          <div class="section-heading">
+            <h2 class="block-title">List of activities</h2>
+            <p class="section-subtitle">Select an activity to view its overview and details</p>
+          </div>
+
+          <div id="activityList"></div>
+          <div id="activityDetailPanel" class="activity-detail-wrapper"></div>
+        </section>
+
+        <!-- Kolom Kanan: Countdown & Kalender -->
+        <aside>
+          <div class="widget-card">
+            <h3 class="widget-title">Deadline Terdekat</h3>
+            <div class="countdown-row">
+              <div class="countdown-box">
+                <div id="cdDays" class="countdown-num">00</div>
+                <div class="countdown-label">Days</div>
+              </div>
+              <span class="countdown-sep">:</span>
+              <div class="countdown-box">
+                <div id="cdHours" class="countdown-num">00</div>
+                <div class="countdown-label">Hours</div>
+              </div>
+              <span class="countdown-sep">:</span>
+              <div class="countdown-box">
+                <div id="cdMinutes" class="countdown-num">00</div>
+                <div class="countdown-label">Minutes</div>
+              </div>
+            </div>
+            <p id="cdTaskName" class="widget-caption">No upcoming tasks</p>
+          </div>
+
+          <div class="widget-card">
+            <div class="cal-header">
+              <button type="button" id="prevMonthBtn" class="cal-btn" aria-label="Bulan sebelumnya">‹</button>
+              <strong id="calMonthTitle" class="cal-month-title">April 2027</strong>
+              <button type="button" id="nextMonthBtn" class="cal-btn" aria-label="Bulan berikutnya">›</button>
+            </div>
+            <div id="calendarGrid" class="cal-grid"></div>
+            <p id="calNote" class="widget-caption cal-note">
+              Klik tanggal bertanda emas untuk melihat jadwal deadline.
+            </p>
+          </div>
+        </aside>
+      </div>
+    </main>
+  </div>
+
+ <script src="app.js?v=16"></script>
+  <script>
+    initDashboardPage();
+  </script>
+</body>
+</html>

@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pendaftaran — MBI BIG FAIR 18</title>
+  <link rel="preconnect" href="https://googleapis.com">
+  <link href="https://googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="daftar.css?v=1">
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="brand" aria-label="MBI BIG FAIR 18">
+      <img class="brand-logo" src="assets/logo-mbf18.png" alt="" width="34" height="34">
+      <span class="brand-full">MBI BIG FAIR <span>18</span></span>
+      <span class="brand-mobile">MBF 18</span>
+    </div>
+    <nav class="top-menu">
+      <a href="daftar.html">← Kembali ke Pilihan Lomba</a>
+    </nav>
+  </header>
+
+  <main class="main-content centered-main">
+    <section class="doc-card register-banner">
+      <div class="register-banner-left">
+        <div id="itemLogo" class="logo-slot">LOGO</div>
+        <div>
+          <span id="itemTypeBadge" class="cat-tag cat-individu">Kategori</span>
+          <h1 id="itemTitle" class="register-item-title">Memuat...</h1>
+        </div>
+      </div>
+      <div class="register-banner-right">
+        <span class="register-price-label">Jumlah Bayar</span>
+        <div id="itemPrice" class="register-price-value">Rp 0</div>
+      </div>
+    </section>
+
+    <form id="registerForm">
+      <!-- Bagian Khusus Kelompok (Muncul Otomatis Jika Kelompok) -->
+      <section id="teamSection" class="two-col-section hidden">
+        <div>
+          <h2 class="block-title">Team Information (3 Peserta)</h2>
+          <div class="field-group">
+            <label for="teamName" class="field-label">Nama Tim <span class="req">*</span></label>
+            <input type="text" id="teamName" class="input-box" placeholder="Masukkan nama tim Anda">
+          </div>
+          <div class="field-group">
+            <label for="member2" class="field-label">Nama Lengkap Anggota 2 <span class="req">*</span></label>
+            <input type="text" id="member2" class="input-box" placeholder="Nama lengkap anggota ke-2">
+          </div>
+          <div class="field-group">
+            <label for="member3" class="field-label">Nama Lengkap Anggota 3 <span class="req">*</span></label>
+            <input type="text" id="member3" class="input-box" placeholder="Nama lengkap anggota ke-3">
+          </div>
+        </div>
+
+        <aside class="doc-card team-info-note">
+          <h3>Ketentuan Pendaftaran Tim</h3>
+          <p>Pastikan seluruh anggota berasal dari instansi atau sekolah yang sama. Data ketua tim diisikan pada kolom Personal Information di bawah.</p>
+        </aside>
+      </section>
+
+      <!-- Identitas Ketua / Peserta Individu -->
+      <section class="two-col-section">
+        <div>
+          <h2 class="block-title">Personal Information</h2>
+          <div class="field-group">
+            <label for="fullName" class="field-label">Full Name <span class="req">*</span></label>
+            <input type="text" id="fullName" class="input-box" required placeholder="Nama lengkap peserta / ketua tim">
+          </div>
+          <div class="field-group">
+            <label for="birthDate" class="field-label">Birth Date <span class="req">*</span></label>
+            <input type="date" id="birthDate" class="input-box" required>
+          </div>
+          <div class="field-group">
+            <label for="domicile" class="field-label">Domicile <span class="req">*</span></label>
+            <input type="text" id="domicile" class="input-box" required placeholder="Contoh: Mojokerto, Jawa Timur">
+          </div>
+        </div>
+
+        <div>
+          <h2 class="block-title">Education &amp; Contact</h2>
+          <div class="field-group">
+            <label for="institution" class="field-label">Institution / School <span class="req">*</span></label>
+            <input type="text" id="institution" class="input-box" required placeholder="Nama sekolah / universitas">
+          </div>
+          <div class="field-group">
+            <label for="whatsapp" class="field-label">WhatsApp Phone Number <span class="req">*</span></label>
+            <input type="tel" id="whatsapp" class="input-box" required placeholder="0812xxxxxxxx">
+          </div>
+          <div class="doc-card team-info-note">
+            <h4>Email Akun Terhubung</h4>
+            <p id="registeredAccountEmail">Pendaftaran ini otomatis terhubung ke email akun utama Anda.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Syarat Publikasi & Pembayaran -->
+      <section class="two-col-section payment-requirements-grid no-border">
+        <div>
+          <h2 class="block-title">Syarat Publikasi &amp; Pembayaran</h2>
+          <p class="section-subtitle">
+            Unggah bukti tangkapan layar (screenshot) persyaratan berikut dalam format JPG, PNG, atau PDF (maks. 5 MB).
+          </p>
+
+          <div class="catalog-grid proof-grid">
+            <div class="doc-card">
+              <h4>Twibbon Proof <span class="req">*</span></h4>
+              <p>Screenshot unggahan twibbon MBI Big Fair 18 di Instagram (akun publik).</p>
+              <input type="file" id="twibbonFile" class="input-box" accept=".jpg,.jpeg,.png,.pdf" required>
+            </div>
+
+            <div class="doc-card">
+              <h4>Story Post Proof (Upload SG) <span class="req">*</span></h4>
+              <p>Screenshot Instagram Story membagikan poster resmi dan menandai @mbibigfair.</p>
+              <input type="file" id="storyFile" class="input-box" accept=".jpg,.jpeg,.png,.pdf" required>
+            </div>
+
+            <div class="doc-card">
+              <h4>Follow Akun Resmi Proof <span class="req">*</span></h4>
+              <p>Screenshot bukti mengikuti akun Instagram <strong>@mbibigfair_</strong>, <strong>@mbi.amanatulummah.pacet</strong>, dan TikTok resmi MBI Big Fair 18.</p>
+              <input type="file" id="followFile" class="input-box" accept=".jpg,.jpeg,.png,.pdf" required>
+            </div>
+          </div>
+
+          <div class="doc-card">
+            <h4>Metode &amp; Nominal Pembayaran <span class="req">*</span></h4>
+            <p>Pilih metode pembayaran untuk menyelesaikan tagihan pendaftaran sebesar <strong id="payAmountText">Rp 0</strong>.</p>
+
+            <select id="paymentMethod" class="input-box" required>
+              <option value="QRIS">QRIS Otomatis (Semua E-Wallet &amp; Bank)</option>
+              <option value="BSI">Transfer Bank BSI (Panitia MBF 18)</option>
+              <option value="BRI">Transfer Bank BRI (Panitia MBF 18)</option>
+            </select>
+
+            <div id="qrisBox" class="qris-panel">
+              <div class="qris-code-placeholder">
+                <strong>Tempat QRIS Resmi</strong>
+                <span>Gambar QR Code ditampilkan di sini</span>
+              </div>
+              <p>Gunakan QR Code resmi panitia untuk menyelesaikan pembayaran.</p>
+            </div>
+
+            <div id="bankBox" class="bank-account-info hidden">
+              <strong>Nomor Rekening Panitia: 1234567890 a.n. Panitia MBI Big Fair 18</strong>
+              <small>Nomor contoh sementara — ganti dengan rekening resmi sebelum publikasi.</small>
+            </div>
+
+            <div class="payment-proof-field">
+              <label for="paymentFile" class="field-label">Bukti Pembayaran <span class="req">*</span></label>
+              <input type="file" id="paymentFile" class="input-box" accept=".jpg,.jpeg,.png,.pdf" required>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div class="form-actions">
+        <a href="daftar.html" class="btn btn-outline">Batal</a>
+        <button type="submit" class="btn btn-dark">Selesaikan Pendaftaran &amp; Masuk ke Dashboard</button>
+      </div>
+    </form>
+  </main>
+
+  <script src="app.js?v=16"></script>
+  <script>
+    initRegisterPage();
+  </script>
+</body>
+</html>
