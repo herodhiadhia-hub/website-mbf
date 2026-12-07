@@ -1,18 +1,14 @@
-Options -Indexes
-DirectoryIndex login.html
 RewriteEngine On
-
-# Blokir akses langsung ke konfigurasi yang berisi kredensial database.
-<Files "config.php">
-    Require all denied
-</Files>
-
-RewriteRule ^api/config\.php$ - [F,L]
 
 # Blokir akses langsung browser ke folder uploads
 RewriteRule ^uploads/ - [F,L]
 
-# Arahkan /api/nama-endpoint ke /api/nama-endpoint.php
+# 1. Arahkan endpoint tanpa /api/ (seperti auth, register-account, dll) ke folder api/
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^(auth|register-account|google-config|auth-gmail|forgot-password|reset-password|registrations|register|register-collective|profile|logout)$ api/$1.php [L,QSA]
+
+# 2. Arahkan endpoint dengan awalan /api/
 RewriteCond %{REQUEST_FILENAME} !-f
 RewriteCond %{REQUEST_FILENAME} !-d
 RewriteRule ^api/([a-zA-Z0-9_-]+)$ api/$1.php [L,QSA]
