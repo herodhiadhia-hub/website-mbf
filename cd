@@ -1,0 +1,29 @@
+[33m691708a[m[33m ([m[1;36mHEAD[m[33m -> [m[1;32mmain[m[33m, [m[1;31morigin/main[m[33m, [m[1;31morigin/HEAD[m[33m)[m penembahan daftar paling FIX
+ Daftar FIX/.htaccess                               |   19 [32m+[m
+ Daftar FIX/api/admin/account.php                   |   48 [32m+[m
+ Daftar FIX/api/admin/accounts.php                  |   32 [32m+[m
+ Daftar FIX/api/admin/files.php                     |   25 [32m+[m
+ Daftar FIX/api/admin/registration-status.php       |   25 [32m+[m
+ Daftar FIX/api/admin/registrations.php             |   54 [32m+[m
+ Daftar FIX/api/auth-gmail.php                      |   38 [32m+[m
+ Daftar FIX/api/auth.php                            |   25 [32m+[m
+ Daftar FIX/api/config.php                          |  186 [32m+++[m
+ Daftar FIX/api/create-admin.php                    |   24 [32m+[m
+ Daftar FIX/api/forgot-password.php                 |   28 [32m+[m
+ Daftar FIX/api/google-config.php                   |    7 [32m+[m
+ Daftar FIX/api/logout.php                          |   11 [32m+[m
+ Daftar FIX/api/profile.php                         |   49 [32m+[m
+ Daftar FIX/api/register-account.php                |   51 [32m+[m
+ Daftar FIX/api/register-collective.php             |   53 [32m+[m
+ Daftar FIX/api/register.php                        |  277 [32m++++[m
+ Daftar FIX/api/registrations.php                   |   43 [32m+[m
+ Daftar FIX/api/reset-password.php                  |   36 [32m+[m
+ Daftar FIX/go.mod                                  |   10 [31m-[m
+ Daftar FIX/go.sum                                  |    8 [31m-[m
+ Daftar FIX/main.go                                 | 1476 [31m--------------------[m
+ Daftar FIX/main_test.go                            |  130 [31m--[m
+ .../uploads/followProof_1796093324_a63e18af.png    |  Bin [31m0[m -> [32m435391[m bytes
+ .../uploads/paymentProof_1796093324_7fca68bc.png   |  Bin [31m0[m -> [32m492205[m bytes
+ .../uploads/storyProof_1796093324_61fe7632.png     |  Bin [31m0[m -> [32m656883[m bytes
+ .../uploads/twibbonProof_1796093324_c4da87a0.png   |  Bin [31m0[m -> [32m656883[m bytes
+ 27 files changed, 1031 insertions(+), 1624 deletions(-)
